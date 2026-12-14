@@ -88,7 +88,7 @@
     root.setAttribute('data-ws-color', ws ? ws.color : 'none');
 
     $('stage-unfold-btn').classList.toggle('hidden', state.settings.sidebar_open);
-    $('inline-address-bar').classList.toggle('hidden', !state.settings.always_show_address_bar);
+    $('inline-address-bar').classList.remove('hidden');
     document.querySelectorAll('.pin-top-btn').forEach((btn) => {
       btn.classList.toggle('active', state.alwaysOnTop);
     });

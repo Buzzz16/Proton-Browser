@@ -79,7 +79,7 @@ impl Default for Settings {
             sidebar_open: true,
             sidebar_width: 232,
             compact_top_bar: false,
-            always_show_address_bar: false,
+            always_show_address_bar: true,
             search_engine: SearchEngine::Google,
             custom_search_template: String::new(),
             shield_enabled: true,

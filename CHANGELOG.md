@@ -25,7 +25,7 @@ Initial public Windows release of **Proton Browser** (Rust + Native Win32 + Micr
   - **Custom UI Font:** Embedded offline Google Sans default with preset selector and custom Windows font input in Settings.
   - **Fluent Overlay & Slim Scrollbars:** Native Windows 11 Fluent Overlay scrollbars on web pages and slim 6px pill scrollbars in Proton UI.
 - **Navigation & Productivity:**
-  - Unified address/search bar + `Ctrl+K` Universal Command Palette.
+  - Unified top URL/address bar above the page stage + `Ctrl+K` Universal Command Palette.
   - Internal `proton://` URLs (`proton://extensions`, `proton://settings`, `proton://bookmarks`, `proton://history`, `proton://downloads`).
   - Split View (horizontal/vertical), Link Peek preview, Automatic Tab Sleep, Always-on-Top Compact Mode, Portable Mode (`--portable`), and isolated Workspaces (header chip auto-hides when only one workspace exists).
 - **Privacy & Content Control:**
