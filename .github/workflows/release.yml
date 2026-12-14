@@ -38,7 +38,7 @@ jobs:
       - name: Build release binary
         run: cargo build --release
 
-      - name: Package release archive & SHA-256 checksum
+      - name: Package portable ZIP, Windows Installer (ProtonSetup-x64.exe), & SHA-256 checksums
         shell: pwsh
         run: |
           New-Item -ItemType Directory -Force -Path dist-release/Proton | Out-Null
@@ -47,18 +47,34 @@ jobs:
             Copy-Item target/release/WebView2Loader.dll dist-release/Proton/WebView2Loader.dll
           }
           Compress-Archive -Path dist-release/Proton/* -DestinationPath dist-release/Proton-windows-x64.zip -Force
+
+          $iscc = "C:\Program Files (x86)\Inno Setup 6\ISCC.exe"
+          if (-not (Test-Path $iscc)) {
+            $iscc = (Get-Command iscc -ErrorAction SilentlyContinue).Source
+          }
+          if ($iscc) {
+            & $iscc installer/ProtonSetup.iss
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          } else {
+            Write-Error "Inno Setup (ISCC.exe) not found on runner"
+            exit 1
+          }
+
+          $setupHash = (Get-FileHash dist-release/ProtonSetup-x64.exe -Algorithm SHA256).Hash.ToLower()
           $zipHash = (Get-FileHash dist-release/Proton-windows-x64.zip -Algorithm SHA256).Hash.ToLower()
           $exeHash = (Get-FileHash dist-release/Proton/proton.exe -Algorithm SHA256).Hash.ToLower()
           @(
+            "$setupHash  ProtonSetup-x64.exe"
             "$zipHash  Proton-windows-x64.zip"
             "$exeHash  proton.exe"
           ) | Set-Content -Encoding ascii dist-release/SHA256SUMS.txt
 
-      - name: Upload build artifact
+      - name: Upload build artifacts
         uses: actions/upload-artifact@v4
         with:
           name: Proton-windows-x64
           path: |
+            dist-release/ProtonSetup-x64.exe
             dist-release/Proton-windows-x64.zip
             dist-release/SHA256SUMS.txt
 
@@ -68,5 +84,6 @@ jobs:
         with:
           generate_release_notes: true
           files: |
+            dist-release/ProtonSetup-x64.exe
             dist-release/Proton-windows-x64.zip
             dist-release/SHA256SUMS.txt

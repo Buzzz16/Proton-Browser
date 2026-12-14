@@ -298,6 +298,25 @@ impl ProtonApp {
     }
 
     fn navigate_query(&mut self, query: &str, force_new_tab: bool) {
+        let lower = query.trim().to_ascii_lowercase();
+        let internal_cmd = match lower.as_str() {
+            "proton://extensions" | "proton://extension" | "proton/extensions" => {
+                Some(OverlayCommand::OpenExtensions)
+            }
+            "proton://settings" | "proton/settings" => Some(OverlayCommand::OpenSettings),
+            "proton://bookmarks" | "proton/bookmarks" => Some(OverlayCommand::OpenBookmarks),
+            "proton://history" | "proton/history" => Some(OverlayCommand::OpenHistory),
+            "proton://downloads" | "proton/downloads" => Some(OverlayCommand::OpenDownloads),
+            _ => None,
+        };
+        if let Some(command) = internal_cmd {
+            if matches!(command, OverlayCommand::OpenExtensions) {
+                self.webview.refresh_extensions();
+            }
+            self.webview
+                .post_to_chrome(&HostEvent::UiOverlayCommand { command });
+            return;
+        }
         match resolve_input(
             query,
             &self.settings.search_engine,
@@ -1332,6 +1351,7 @@ impl ProtonApp {
                 reduce_animations,
                 glass_mode,
                 simple_tab_titles,
+                ui_font,
                 chrome_bookmark_sync,
                 search_engine,
                 custom_search_template,
@@ -1366,6 +1386,19 @@ impl ProtonApp {
                 }
                 if let Some(v) = simple_tab_titles {
                     self.settings.simple_tab_titles = v;
+                }
+                if let Some(v) = ui_font {
+                    let clean: String = v
+                        .trim()
+                        .chars()
+                        .filter(|c| !matches!(c, '"' | '\'' | ';' | '{' | '}' | '\r' | '\n'))
+                        .take(80)
+                        .collect();
+                    self.settings.ui_font = if clean.is_empty() {
+                        String::from("Google Sans")
+                    } else {
+                        clean
+                    };
                 }
                 if let Some(v) = chrome_bookmark_sync {
                     self.settings.chrome_bookmark_sync = v;

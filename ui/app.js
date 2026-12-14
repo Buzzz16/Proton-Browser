@@ -77,6 +77,9 @@
     root.setAttribute('data-sidebar', state.settings.sidebar_open ? 'open' : 'collapsed');
     root.setAttribute('data-compact-top', state.settings.compact_top_bar ? 'true' : 'false');
 
+    const fontName = (state.settings.ui_font || 'Google Sans').replace(/["';{}\r\n]/g, '').trim() || 'Google Sans';
+    root.style.setProperty('--font-ui', `"${fontName}", "Google Sans", "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif`);
+
     const w = Math.max(56, Math.min(440, state.settings.sidebar_width || 232));
     root.style.setProperty('--sidebar-width', `${w}px`);
     root.setAttribute('data-narrow', w < 96 ? 'true' : 'false');
@@ -169,17 +172,25 @@
   function renderWorkspaces() {
     const ws = currentWorkspace();
     const label = ws ? ws.name : 'Personal';
-    $('side-workspace-btn').textContent = label;
-    $('top-workspace-btn').textContent = label;
+    const hasMultiple = state.workspaces.length > 1;
+    const sideBtn = $('side-workspace-btn');
+    const topBtn = $('top-workspace-btn');
+    sideBtn.textContent = label;
+    topBtn.textContent = label;
+    sideBtn.classList.toggle('hidden', !hasMultiple);
+    topBtn.classList.toggle('hidden', !hasMultiple);
 
     const dots = $('workspace-dots');
     dots.textContent = '';
-    for (const w of state.workspaces) {
-      const btn = document.createElement('button');
-      btn.className = 'ws-dot' + (w.id === state.activeWorkspaceId ? ' active' : '');
-      btn.title = w.name;
-      btn.addEventListener('click', () => post({ type: 'switch_workspace', id: w.id }));
-      dots.appendChild(btn);
+    dots.classList.toggle('hidden', !hasMultiple);
+    if (hasMultiple) {
+      for (const w of state.workspaces) {
+        const btn = document.createElement('button');
+        btn.className = 'ws-dot' + (w.id === state.activeWorkspaceId ? ' active' : '');
+        btn.title = w.name;
+        btn.addEventListener('click', () => post({ type: 'switch_workspace', id: w.id }));
+        dots.appendChild(btn);
+      }
     }
   }
 
@@ -547,6 +558,8 @@
     });
     if (name === 'history') {
       post({ type: 'query_history', query: '' });
+    } else if (name === 'extensions') {
+      post({ type: 'refresh_extensions' });
     }
     renderPanelContent();
     syncOverlayVisibilityToHost();
@@ -717,9 +730,90 @@
         item.appendChild(openBtn);
         root.appendChild(item);
       }
+    } else if (panel === 'extensions') {
+      renderExtensionsPanel(root);
     } else if (panel === 'settings') {
       renderSettingsPanel(root);
     }
+  }
+
+  function renderExtensionsPanel(root) {
+    const gExt = document.createElement('div');
+    gExt.className = 'setting-group';
+    const extHead = document.createElement('div');
+    extHead.className = 'setting-title';
+    extHead.textContent = 'proton://extensions — Browser Extensions (Unpacked Chrome / Edge)';
+    const extSub = document.createElement('div');
+    extSub.className = 'setting-desc';
+    extSub.textContent = 'Load unpacked MV2/MV3 extension folders containing manifest.json, or place them inside Proton extensions folder.';
+    gExt.appendChild(extHead);
+    gExt.appendChild(extSub);
+
+    const loadRow = document.createElement('div');
+    loadRow.className = 'setting-row';
+    const extPathIn = document.createElement('input');
+    extPathIn.className = 'text-input';
+    extPathIn.style.flex = '1';
+    extPathIn.placeholder = 'Paste unpacked extension folder path (with manifest.json)...';
+    const loadExtBtn = document.createElement('button');
+    loadExtBtn.className = 'chip-btn primary';
+    loadExtBtn.textContent = 'Load Unpacked';
+    loadExtBtn.addEventListener('click', () => {
+      if (extPathIn.value.trim()) {
+        post({ type: 'load_extension', folder_path: extPathIn.value.trim() });
+        extPathIn.value = '';
+      }
+    });
+    const refreshExtBtn = document.createElement('button');
+    refreshExtBtn.className = 'chip-btn';
+    refreshExtBtn.textContent = 'Refresh';
+    refreshExtBtn.addEventListener('click', () => post({ type: 'refresh_extensions' }));
+    loadRow.appendChild(extPathIn);
+    loadRow.appendChild(loadExtBtn);
+    loadRow.appendChild(refreshExtBtn);
+    gExt.appendChild(loadRow);
+
+    if (!state.extensions || state.extensions.length === 0) {
+      const noneExt = document.createElement('div');
+      noneExt.className = 'setting-desc';
+      noneExt.textContent = 'No extensions loaded yet.';
+      gExt.appendChild(noneExt);
+    } else {
+      for (const ext of state.extensions) {
+        const erow = document.createElement('div');
+        erow.className = 'setting-row';
+        const info = document.createElement('div');
+        const nm = document.createElement('div');
+        nm.className = 'setting-title';
+        nm.textContent = ext.name;
+        const idEl = document.createElement('div');
+        idEl.className = 'setting-desc';
+        idEl.textContent = `ID: ${ext.id}`;
+        info.appendChild(nm);
+        info.appendChild(idEl);
+
+        const actions = document.createElement('div');
+        actions.style.display = 'flex';
+        actions.style.alignItems = 'center';
+        actions.style.gap = '8px';
+        const sw = document.createElement('button');
+        sw.type = 'button';
+        sw.className = 'toggle-switch';
+        sw.setAttribute('role', 'switch');
+        sw.setAttribute('aria-checked', ext.enabled ? 'true' : 'false');
+        sw.addEventListener('click', () => post({ type: 'toggle_extension', id: ext.id, enabled: !ext.enabled }));
+        const rem = document.createElement('button');
+        rem.className = 'chip-btn';
+        rem.textContent = 'Remove';
+        rem.addEventListener('click', () => post({ type: 'remove_extension', id: ext.id }));
+        actions.appendChild(sw);
+        actions.appendChild(rem);
+        erow.appendChild(info);
+        erow.appendChild(actions);
+        gExt.appendChild(erow);
+      }
+    }
+    root.appendChild(gExt);
   }
 
   function renderSettingsPanel(root) {
@@ -735,6 +829,36 @@
     gApp.appendChild(makeToggleRow('Simple Tab Titles', 'Show concise site names like YouTube or GitHub instead of full page titles', Boolean(state.settings.simple_tab_titles), (val) => {
       post({ type: 'update_settings', simple_tab_titles: val });
     }));
+    const fontPresets = ['Google Sans', 'Segoe UI Variable Text', 'Segoe UI', 'Inter', 'Cascadia Code', 'Consolas', 'Georgia'];
+    const curFont = (state.settings.ui_font || 'Google Sans').trim();
+    const fontOptions = fontPresets.includes(curFont) ? fontPresets : [curFont, ...fontPresets];
+    gApp.appendChild(makeSelectRow('UI Font Preset', 'Choose a built-in or system font for Proton UI', fontOptions, curFont, (val) => {
+      post({ type: 'update_settings', ui_font: val });
+    }));
+    const customFontRow = document.createElement('div');
+    customFontRow.className = 'setting-row';
+    const customFontIn = document.createElement('input');
+    customFontIn.className = 'text-input';
+    customFontIn.style.flex = '1';
+    customFontIn.placeholder = 'Custom Windows font name (e.g. Poppins, JetBrains Mono)...';
+    customFontIn.value = curFont;
+    const applyFontBtn = document.createElement('button');
+    applyFontBtn.className = 'chip-btn primary';
+    applyFontBtn.textContent = 'Apply Font';
+    applyFontBtn.addEventListener('click', () => {
+      post({ type: 'update_settings', ui_font: customFontIn.value.trim() || 'Google Sans' });
+    });
+    const resetFontBtn = document.createElement('button');
+    resetFontBtn.className = 'chip-btn';
+    resetFontBtn.textContent = 'Reset';
+    resetFontBtn.addEventListener('click', () => {
+      customFontIn.value = 'Google Sans';
+      post({ type: 'update_settings', ui_font: 'Google Sans' });
+    });
+    customFontRow.appendChild(customFontIn);
+    customFontRow.appendChild(applyFontBtn);
+    customFontRow.appendChild(resetFontBtn);
+    gApp.appendChild(customFontRow);
     gApp.appendChild(makeToggleRow('Top Tab Bar', 'Move tabs from the left sidebar to the top bar (Ctrl+Shift+S)', state.settings.tab_layout === 'top', (val) => {
       post({ type: 'update_settings', tab_layout: val ? 'top' : 'side' });
     }));
@@ -1433,6 +1557,8 @@
             openPanel('history');
           } else if (msg.command === 'open_downloads') {
             openPanel('downloads');
+          } else if (msg.command === 'open_extensions') {
+            openPanel('extensions');
           } else if (msg.command === 'open_settings') {
             openPanel('settings');
           } else if (msg.command === 'open_site_card') {

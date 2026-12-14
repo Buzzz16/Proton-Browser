@@ -8,10 +8,11 @@ use webview2_com::Microsoft::Web::WebView2::Win32::{
     COREWEBVIEW2_COLOR, COREWEBVIEW2_DOWNLOAD_STATE, COREWEBVIEW2_DOWNLOAD_STATE_COMPLETED,
     COREWEBVIEW2_DOWNLOAD_STATE_INTERRUPTED, COREWEBVIEW2_KEY_EVENT_KIND,
     COREWEBVIEW2_KEY_EVENT_KIND_KEY_DOWN, COREWEBVIEW2_KEY_EVENT_KIND_SYSTEM_KEY_DOWN,
-    COREWEBVIEW2_WEB_RESOURCE_CONTEXT_ALL, CreateCoreWebView2EnvironmentWithOptions, ICoreWebView2,
-    ICoreWebView2_4, ICoreWebView2_8, ICoreWebView2_13, ICoreWebView2_15, ICoreWebView2Controller,
-    ICoreWebView2Controller2, ICoreWebView2DownloadOperation, ICoreWebView2Environment,
-    ICoreWebView2Environment10, ICoreWebView2EnvironmentOptions, ICoreWebView2Profile7,
+    COREWEBVIEW2_SCROLLBAR_STYLE_FLUENT_OVERLAY, COREWEBVIEW2_WEB_RESOURCE_CONTEXT_ALL,
+    CreateCoreWebView2EnvironmentWithOptions, ICoreWebView2, ICoreWebView2_4, ICoreWebView2_8,
+    ICoreWebView2_13, ICoreWebView2_15, ICoreWebView2Controller, ICoreWebView2Controller2,
+    ICoreWebView2DownloadOperation, ICoreWebView2Environment, ICoreWebView2Environment10,
+    ICoreWebView2EnvironmentOptions, ICoreWebView2Profile7,
 };
 use webview2_com::{
     AcceleratorKeyPressedEventHandler, AddScriptToExecuteOnDocumentCreatedCompletedHandler,
@@ -459,6 +460,7 @@ impl WebViewManager {
         unsafe {
             let opts = CoreWebView2EnvironmentOptions::default();
             opts.set_are_browser_extensions_enabled(true);
+            opts.set_scroll_bar_style(COREWEBVIEW2_SCROLLBAR_STYLE_FLUENT_OVERLAY);
             let opts_iface: ICoreWebView2EnvironmentOptions = opts.into();
             if let Err(e) =
                 CreateCoreWebView2EnvironmentWithOptions(None, &wide_dir, &opts_iface, &handler)

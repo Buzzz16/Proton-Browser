@@ -181,6 +181,8 @@ pub enum UiCommand {
         #[serde(default)]
         simple_tab_titles: Option<bool>,
         #[serde(default)]
+        ui_font: Option<String>,
+        #[serde(default)]
         chrome_bookmark_sync: Option<bool>,
         #[serde(default)]
         search_engine: Option<crate::address::SearchEngine>,
@@ -296,6 +298,7 @@ pub enum OverlayCommand {
     OpenBookmarks,
     OpenHistory,
     OpenDownloads,
+    OpenExtensions,
     OpenSettings,
     OpenSiteCard,
     CloseOverlays,

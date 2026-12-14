@@ -81,6 +81,39 @@
   user-select: none;
 }
 
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: transparent;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background-clip: padding-box;
+  transition: background-color var(--motion-quick);
+}
+
+*:hover::-webkit-scrollbar-thumb {
+  background-color: var(--g-faint);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--g-muted);
+}
+
+::-webkit-scrollbar-thumb:active {
+  background-color: var(--ink);
+}
+
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
 input, textarea {
   user-select: text;
 }
@@ -113,46 +146,79 @@ html, body {
 /* Liquid Glass / Translucent Acrylic Mode */
 :root[data-glass="true"] {
   --frame: transparent;
-  --g-wash: rgba(0, 0, 0, 0.09);
-  --g-hover: rgba(0, 0, 0, 0.06);
-  --g-tile: rgba(255, 255, 255, 0.42);
-  --hairline: rgba(0, 0, 0, 0.11);
+  --g-wash: rgba(255, 255, 255, 0.42);
+  --g-hover: rgba(255, 255, 255, 0.28);
+  --g-tile: rgba(255, 255, 255, 0.34);
+  --hairline: rgba(255, 255, 255, 0.38);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
 :root[data-theme="dark"][data-glass="true"] {
   --frame: transparent;
   --g-wash: rgba(255, 255, 255, 0.13);
-  --g-hover: rgba(255, 255, 255, 0.075);
-  --g-tile: rgba(255, 255, 255, 0.08);
-  --hairline: rgba(255, 255, 255, 0.14);
+  --g-hover: rgba(255, 255, 255, 0.08);
+  --g-tile: rgba(255, 255, 255, 0.07);
+  --hairline: rgba(255, 255, 255, 0.16);
 }
 
-:root[data-glass="true"] html,
-:root[data-glass="true"] body,
-:root[data-glass="true"] {
+:root[data-glass="true"],
+:root[data-glass="true"] body {
   background: transparent !important;
 }
 
 :root[data-glass="true"] .app-shell {
-  background: linear-gradient(155deg, rgba(255, 255, 255, 0.36), rgba(244, 244, 244, 0.22));
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.05) 100%);
 }
 
 :root[data-theme="dark"][data-glass="true"] .app-shell {
-  background: linear-gradient(155deg, rgba(24, 24, 26, 0.48), rgba(14, 14, 16, 0.34));
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.06) 0%, rgba(0, 0, 0, 0.04) 100%);
+}
+
+:root[data-glass="true"] .address-pill,
+:root[data-glass="true"] .workspace-chip,
+:root[data-glass="true"] .pin-square,
+:root[data-glass="true"] .tab-row.active,
+:root[data-glass="true"] .topbar-tab.active {
+  background: rgba(255, 255, 255, 0.38);
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.72), 0 2px 10px rgba(0, 0, 0, 0.06);
+  backdrop-filter: blur(14px) saturate(1.6);
+}
+
+:root[data-theme="dark"][data-glass="true"] .address-pill,
+:root[data-theme="dark"][data-glass="true"] .workspace-chip,
+:root[data-theme="dark"][data-glass="true"] .pin-square,
+:root[data-theme="dark"][data-glass="true"] .tab-row.active,
+:root[data-theme="dark"][data-glass="true"] .topbar-tab.active {
+  background: rgba(255, 255, 255, 0.10);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24), 0 4px 14px rgba(0, 0, 0, 0.22);
+  backdrop-filter: blur(14px) saturate(1.6);
+}
+
+:root[data-glass="true"] .workspace-chip {
+  border-radius: 999px;
+}
+
+:root[data-glass="true"] .address-pill {
+  border-radius: 10px;
 }
 
 :root[data-glass="true"] .page-card {
-  background: rgba(255, 255, 255, 0.46);
-  backdrop-filter: blur(18px) saturate(1.4);
-  border-color: rgba(255, 255, 255, 0.45);
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+  background: rgba(255, 255, 255, 0.26);
+  backdrop-filter: blur(16px) saturate(1.6);
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.52);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65), 0 10px 34px rgba(0, 0, 0, 0.10);
 }
 
 :root[data-theme="dark"][data-glass="true"] .page-card {
-  background: rgba(28, 28, 30, 0.50);
-  backdrop-filter: blur(18px) saturate(1.4);
-  border-color: rgba(255, 255, 255, 0.14);
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.32);
+  background: rgba(20, 20, 24, 0.28);
+  backdrop-filter: blur(16px) saturate(1.6);
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 12px 36px rgba(0, 0, 0, 0.36);
 }
 
 :root[data-glass="true"] .newtab-view {
@@ -163,18 +229,20 @@ html, body {
 :root[data-glass="true"] .palette-card,
 :root[data-glass="true"] .modal-card,
 :root[data-glass="true"] .panel-card {
-  background: rgba(255, 255, 255, 0.78);
-  backdrop-filter: blur(22px) saturate(1.5);
-  border-color: rgba(255, 255, 255, 0.55);
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(26px) saturate(1.8);
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8), 0 18px 48px rgba(0, 0, 0, 0.14);
 }
 
 :root[data-theme="dark"][data-glass="true"] .one-field-input,
 :root[data-theme="dark"][data-glass="true"] .palette-card,
 :root[data-theme="dark"][data-glass="true"] .modal-card,
 :root[data-theme="dark"][data-glass="true"] .panel-card {
-  background: rgba(26, 26, 29, 0.78);
-  backdrop-filter: blur(22px) saturate(1.5);
-  border-color: rgba(255, 255, 255, 0.16);
+  background: rgba(24, 24, 28, 0.72);
+  backdrop-filter: blur(26px) saturate(1.8);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 20px 54px rgba(0, 0, 0, 0.48);
 }
 
 .drag-region {
@@ -282,6 +350,15 @@ html, body {
   gap: 2px;
 }
 
+.stage-nav {
+  display: none;
+}
+
+:root[data-sidebar="collapsed"] .stage-nav,
+:root[data-narrow="true"] .stage-nav {
+  display: inline-flex;
+}
+
 .topbar-pins {
   display: flex;
   align-items: center;
@@ -374,9 +451,19 @@ html, body {
 :root[data-narrow="true"] .sidebar-address-wrap,
 :root[data-narrow="true"] .new-tab-label,
 :root[data-narrow="true"] .tab-title,
+:root[data-narrow="true"] .tab-badges,
 :root[data-narrow="true"] .tab-close,
 :root[data-narrow="true"] .foot-actions {
   display: none;
+}
+
+:root[data-narrow="true"] .tab-row {
+  justify-content: center;
+  padding: 0;
+  gap: 0;
+  width: 36px;
+  height: 34px;
+  margin: 0 auto;
 }
 
 .sidebar-head {
@@ -510,11 +597,10 @@ html, body {
 /* Virtualized Tab List */
 .tabs-scroll {
   flex: 1;
+  width: 100%;
   min-height: 0;
   overflow-y: auto;
   overflow-x: hidden;
-  scrollbar-width: thin;
-  scrollbar-color: var(--faint) transparent;
 }
 
 .tabs-spacer {

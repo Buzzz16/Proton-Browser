@@ -608,6 +608,15 @@ pub fn apply_dwm_attributes(hwnd: HWND, is_dark: bool, glass_mode: bool) {
             (&backdrop as *const i32).cast(),
             std::mem::size_of::<i32>() as u32,
         );
+        let _ = SetWindowPos(
+            hwnd,
+            None,
+            0,
+            0,
+            0,
+            0,
+            SWP_FRAMECHANGED | SWP_NOMOVE | SWP_NOSIZE | SWP_NOZORDER | SWP_NOACTIVATE,
+        );
         let _ = InvalidateRect(Some(hwnd), None, true);
     }
 }
