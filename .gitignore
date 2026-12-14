@@ -18,3 +18,12 @@
 Thumbs.db
 .vscode/
 .idea/
+
+# Local internal planning & rule docs (kept locally, not tracked publicly)
+/Architecture.md
+/Code.md
+/Design.md
+/Plan.md
+/Security.md
+/Testing.md
+/Workflow.md

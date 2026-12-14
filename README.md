@@ -100,13 +100,9 @@ cargo build --release
 
 ## Documentation
 
+- **Website & Docs (GitHub Pages):** https://buzzz16.github.io/Proton-Browser/
 - [CHANGELOG.md](CHANGELOG.md) — Version-by-version release history
-- [Design.md](Design.md) — Visual system, layout, and UX specifications
-- [Architecture.md](Architecture.md) — Win32 host, WebView2 Z-order, and IPC architecture
-- [Code.md](Code.md) — Rust coding standards and verification gates
-- [Security.md](Security.md) — IPC isolation, XSS prevention, and threat model
-- [Testing.md](Testing.md) — Automated and manual verification strategy
-- [Plan.md](Plan.md) & [Workflow.md](Workflow.md) — Roadmap and development workflow
+- [Releases](https://github.com/Buzzz16/Proton-Browser/releases) — Windows Installer (`ProtonSetup-x64.exe`), Portable ZIP, and `SHA256SUMS.txt`
 
 ## License
 

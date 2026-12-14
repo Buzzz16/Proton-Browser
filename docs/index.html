@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Proton Browser — Minimalist Windows Browser</title>
+  <meta name="description" content="A minimalist, fast, privacy-first web browser for Windows built with Rust, native Win32, and Microsoft Edge WebView2." />
+  <link rel="icon" href="favicon.ico" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="#top">
+        <img src="logo.png" alt="Proton logo" width="26" height="26" />
+        <span>Proton Browser</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#features">Features</a>
+        <a href="#install">Install</a>
+        <a href="#shortcuts">Shortcuts</a>
+        <a href="#changelog">Changelog</a>
+        <a href="https://github.com/Buzzz16/Proton-Browser" target="_blank" rel="noopener">GitHub</a>
+        <button id="theme-toggle" class="icon-btn" type="button" title="Toggle theme" aria-label="Toggle theme">◐</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="pill">Windows 10 / 11 (x64) · Rust + Win32 + WebView2</div>
+      <h1>Calm, fast, privacy-first browsing for Windows.</h1>
+      <p class="lead">
+        Proton Browser pairs a lightweight native Rust Win32 shell with the OS-built WebView2 engine—giving you Liquid Glass Acrylic aesthetics, built-in ad blocking, extensions, and zero bloat.
+      </p>
+      <div class="cta-row">
+        <a id="dl-setup" class="btn primary" href="https://github.com/Buzzz16/Proton-Browser/releases/latest">Download Windows Installer</a>
+        <a class="btn" href="https://github.com/Buzzz16/Proton-Browser/releases">All Releases &amp; Portable ZIP</a>
+        <a class="btn ghost" href="https://github.com/Buzzz16/Proton-Browser">Source Code</a>
+      </div>
+      <div id="latest-meta" class="meta-note">Latest release: v0.1.0 · MIT License · SHA-256 verified</div>
+    </section>
+
+    <section id="features" class="section">
+      <h2>Designed for focus</h2>
+      <div class="grid">
+        <article class="card">
+          <h3>Native &amp; Lightweight</h3>
+          <p>Single frameless Win32 host with lazy per-tab <code>CoreWebView2</code> instances, fast startup, and low host memory footprint.</p>
+        </article>
+        <article class="card">
+          <h3>Liquid Glass (Acrylic)</h3>
+          <p>Optional Windows 11 translucent Acrylic backdrop with luminous specular borders that reveals apps behind Proton while keeping pages crisp.</p>
+        </article>
+        <article class="card">
+          <h3>Proton Shield</h3>
+          <p>Network-level ad and tracker blocking with YouTube ad-stripping, cosmetic element collapsing, and per-site pause controls.</p>
+        </article>
+        <article class="card">
+          <h3>Browser Extensions</h3>
+          <p>Type <code>proton://extensions</code> to load, enable, disable, or remove unpacked Chrome/Edge MV2 &amp; MV3 extensions natively.</p>
+        </article>
+        <article class="card">
+          <h3>Flexible Workspace UI</h3>
+          <p>Collapsible sidebar (with narrow icon-only mode), Top Tab Bar, Simple Tab Titles, Custom UI Font, Split View, and Link Peek.</p>
+        </article>
+        <article class="card">
+          <h3>Chrome / Edge Bookmark Sync</h3>
+          <p>One-click import and optional auto-sync of local bookmarks from Google Chrome, Microsoft Edge, and Brave—100% offline.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="install" class="section">
+      <h2>Download &amp; Installation</h2>
+      <div class="grid two">
+        <article class="card">
+          <h3>1. Standard Installer (Recommended)</h3>
+          <p>Download <code>ProtonSetup-x64.exe</code> from <a href="https://github.com/Buzzz16/Proton-Browser/releases/latest">GitHub Releases</a>. Installs per-user without Admin UAC, creates Start Menu &amp; Desktop shortcuts, and registers a clean Windows uninstaller.</p>
+        </article>
+        <article class="card">
+          <h3>2. Portable Mode</h3>
+          <p>Extract <code>Proton-windows-x64.zip</code> anywhere and launch with <code>proton.exe --portable</code> to store all profiles, bookmarks, and extensions inside a local <code>data/</code> folder.</p>
+        </article>
+      </div>
+      <div class="card code-card">
+        <div class="code-title">Verify Download Integrity (PowerShell SHA-256)</div>
+        <pre><code>Get-FileHash .\ProtonSetup-x64.exe -Algorithm SHA256</code></pre>
+        <p class="small">Compare the hash against <code>SHA256SUMS.txt</code> attached to each GitHub Release.</p>
+      </div>
+    </section>
+
+    <section id="shortcuts" class="section">
+      <h2>Internal Pages &amp; Shortcuts</h2>
+      <div class="grid two">
+        <div class="card">
+          <h3>Internal <code>proton://</code> URLs</h3>
+          <table class="tbl">
+            <tbody>
+              <tr><td><code>proton://extensions</code></td><td>Manage unpacked MV2/MV3 extensions</td></tr>
+              <tr><td><code>proton://settings</code></td><td>Appearance, Liquid Glass, Custom Font, Shield</td></tr>
+              <tr><td><code>proton://bookmarks</code></td><td>Bookmarks &amp; Chrome/Edge/Brave import</td></tr>
+              <tr><td><code>proton://history</code></td><td>Searchable browsing history</td></tr>
+              <tr><td><code>proton://downloads</code></td><td>Downloads manager</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="card">
+          <h3>Keyboard Shortcuts</h3>
+          <table class="tbl">
+            <tbody>
+              <tr><td><kbd>Ctrl</kbd>+<kbd>L</kbd></td><td>Focus Address / Search bar</td></tr>
+              <tr><td><kbd>Ctrl</kbd>+<kbd>K</kbd></td><td>Universal Command Palette</td></tr>
+              <tr><td><kbd>Ctrl</kbd>+<kbd>S</kbd></td><td>Fold / Unfold Sidebar</td></tr>
+              <tr><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd></td><td>Switch Sidebar / Top Tab Bar</td></tr>
+              <tr><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>R</kbd></td><td>Toggle Reading Mode</td></tr>
+              <tr><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>H</kbd></td><td>Toggle Element Hider (Curtain)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="changelog" class="section">
+      <h2>Release History &amp; Changelog</h2>
+      <div id="releases-list" class="releases">
+        <article class="card release-card">
+          <div class="release-head">
+            <h3>v0.1.0</h3>
+            <span class="badge">Initial Windows Release</span>
+          </div>
+          <ul class="clean-list">
+            <li>Native Rust + Win32 + WebView2 browser shell with embedded Proton icon and lazy per-tab instances.</li>
+            <li>Liquid Glass (Windows 11 Acrylic), Custom UI Font, Simple Tab Titles, Fluent Overlay &amp; slim scrollbars.</li>
+            <li>Proton Shield ad/tracker blocker with YouTube ad-stripping, Reading Mode, and Element Hider.</li>
+            <li><code>proton://extensions</code> manager, local Chrome/Edge/Brave bookmark sync, Split View, and Link Peek.</li>
+            <li>Windows Setup Installer (<code>ProtonSetup-x64.exe</code>), Portable ZIP, and <code>SHA256SUMS.txt</code>.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>Proton Browser · Open Source under the <a href="https://github.com/Buzzz16/Proton-Browser/blob/main/LICENSE">MIT License</a> · <a href="https://github.com/Buzzz16/Proton-Browser/blob/main/CHANGELOG.md">Full Changelog</a></p>
+  </footer>
+
+  <script>
+    const root = document.documentElement;
+    const saved = localStorage.getItem('proton-docs-theme');
+    if (saved === 'light' || saved === 'dark') root.setAttribute('data-theme', saved);
+    document.getElementById('theme-toggle').addEventListener('click', () => {
+      const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      localStorage.setItem('proton-docs-theme', next);
+    });
+
+    // Auto-populate live releases from GitHub API
+    fetch('https://api.github.com/repos/Buzzz16/Proton-Browser/releases?per_page=8')
+      .then((r) => (r.ok ? r.json() : []))
+      .then((releases) => {
+        if (!Array.isArray(releases) || releases.length === 0) return;
+        const latest = releases[0];
+        const setupAsset = (latest.assets || []).find((a) => a.name.endsWith('.exe'));
+        if (setupAsset) {
+          const btn = document.getElementById('dl-setup');
+          btn.href = setupAsset.browser_download_url;
+          btn.textContent = `Download ${setupAsset.name} (${latest.tag_name})`;
+        }
+        document.getElementById('latest-meta').textContent =
+          `Latest release: ${latest.tag_name} · MIT License · SHA-256 verified`;
+
+        const container = document.getElementById('releases-list');
+        container.textContent = '';
+        for (const rel of releases) {
+          const card = document.createElement('article');
+          card.className = 'card release-card';
+          const head = document.createElement('div');
+          head.className = 'release-head';
+          const h3 = document.createElement('h3');
+          const a = document.createElement('a');
+          a.href = rel.html_url;
+          a.target = '_blank';
+          a.rel = 'noopener';
+          a.textContent = rel.name || rel.tag_name;
+          h3.appendChild(a);
+          const date = document.createElement('span');
+          date.className = 'badge';
+          date.textContent = (rel.published_at || '').slice(0, 10);
+          head.appendChild(h3);
+          head.appendChild(date);
+          card.appendChild(head);
+
+          if (rel.body) {
+            const p = document.createElement('pre');
+            p.className = 'release-notes';
+            p.textContent = rel.body.trim();
+            card.appendChild(p);
+          }
+          if (rel.assets && rel.assets.length > 0) {
+            const assetsRow = document.createElement('div');
+            assetsRow.className = 'asset-row';
+            for (const asset of rel.assets) {
+              const link = document.createElement('a');
+              link.className = 'asset-chip';
+              link.href = asset.browser_download_url;
+              link.textContent = asset.name;
+              assetsRow.appendChild(link);
+            }
+            card.appendChild(assetsRow);
+          }
+          container.appendChild(card);
+        }
+      })
+      .catch(() => {});
+  </script>
+</body>
+</html>
