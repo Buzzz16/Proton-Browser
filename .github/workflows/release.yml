@@ -1,0 +1,72 @@
+name: Build & Release Proton
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+
+      - name: Cache Cargo dependencies
+        uses: Swatinem/rust-cache@v2
+
+      - name: Check formatting
+        run: cargo fmt --check
+
+      - name: Run Clippy
+        run: cargo clippy --all-targets -- -D warnings
+
+      - name: Run unit tests
+        run: cargo test
+
+      - name: Build release binary
+        run: cargo build --release
+
+      - name: Package release archive & SHA-256 checksum
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path dist-release/Proton | Out-Null
+          Copy-Item target/release/proton.exe dist-release/Proton/proton.exe
+          if (Test-Path target/release/WebView2Loader.dll) {
+            Copy-Item target/release/WebView2Loader.dll dist-release/Proton/WebView2Loader.dll
+          }
+          Compress-Archive -Path dist-release/Proton/* -DestinationPath dist-release/Proton-windows-x64.zip -Force
+          $zipHash = (Get-FileHash dist-release/Proton-windows-x64.zip -Algorithm SHA256).Hash.ToLower()
+          $exeHash = (Get-FileHash dist-release/Proton/proton.exe -Algorithm SHA256).Hash.ToLower()
+          @(
+            "$zipHash  Proton-windows-x64.zip"
+            "$exeHash  proton.exe"
+          ) | Set-Content -Encoding ascii dist-release/SHA256SUMS.txt
+
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Proton-windows-x64
+          path: |
+            dist-release/Proton-windows-x64.zip
+            dist-release/SHA256SUMS.txt
+
+      - name: Publish GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          files: |
+            dist-release/Proton-windows-x64.zip
+            dist-release/SHA256SUMS.txt

@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-layout="side" data-sidebar="open">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Proton</title>
+  <link rel="stylesheet" href="https://proton.ui/styles.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Top Tab Bar (shown in top layout mode, Ctrl+Shift+S) -->
+    <header id="topbar" class="topbar drag-region" aria-label="Top Tab Bar">
+      <div class="topbar-leading no-drag">
+        <button id="top-btn-layout" class="icon-btn" title="Switch to Sidebar (Ctrl+Shift+S)" aria-label="Switch to Sidebar">
+          <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="2" y="2.5" width="12" height="11" rx="2"/><line x1="6" y1="2.5" x2="6" y2="13.5"/></svg>
+        </button>
+        <div class="helm-group">
+          <button class="icon-btn" data-cmd="back" title="Back (Alt+Left)" aria-label="Back">
+            <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3.5L5.5 8 10 12.5"/></svg>
+          </button>
+          <button class="icon-btn" data-cmd="forward" title="Forward (Alt+Right)" aria-label="Forward">
+            <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5L10.5 8 6 12.5"/></svg>
+          </button>
+          <button class="icon-btn" data-cmd="reload" title="Refresh / Reload (Ctrl+R)" aria-label="Refresh">
+            <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M13.2 8a5.2 5.2 0 1 1-1.4-3.55"/><path d="M13.2 2.2v3h-3"/></svg>
+          </button>
+        </div>
+        <button id="top-workspace-btn" class="workspace-chip no-drag" title="Switch Workspace"></button>
+      </div>
+
+      <div id="topbar-pins" class="topbar-pins no-drag"></div>
+      <div id="topbar-tabs" class="topbar-tabs no-drag"></div>
+
+      <button id="top-new-tab" class="icon-btn plus-btn no-drag" title="New Tab (Ctrl+T)" aria-label="New Tab">+</button>
+      <div class="topbar-drag-hold drag-region"></div>
+
+      <div class="topbar-trailing no-drag">
+        <button class="icon-btn" data-cmd="bookmark_page" title="Bookmark This Page (Ctrl+Shift+B)" aria-label="Bookmark">
+          <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 2.5h8v11l-4-2.8L4 13.5v-11z" stroke-linejoin="round"/></svg>
+        </button>
+        <button class="icon-btn" data-open-panel="site_card" title="Site Information & Shield">
+          <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 2l5 2v4c0 3.2-2.1 5.3-5 6-2.9-.7-5-2.8-5-6V4l5-2z"/></svg>
+        </button>
+        <button class="icon-btn" data-open-panel="palette" title="Command Palette (Ctrl+K)">
+          <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L13.5 13.5" stroke-linecap="round"/></svg>
+        </button>
+        <button class="icon-btn" data-open-panel="settings" title="Settings (Ctrl+,)" aria-label="Settings">
+          <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round"><path d="M6.8 1.6h2.4l.4 1.6a4.8 4.8 0 0 1 1.2.5l1.4-.9 1.7 1.7-.9 1.4c.2.4.4.8.5 1.2l1.6.4v2.4l-1.6.4a4.8 4.8 0 0 1-.5 1.2l.9 1.4-1.7 1.7-1.4-.9a4.8 4.8 0 0 1-1.2.5l-.4 1.6H6.8l-.4-1.6a4.8 4.8 0 0 1-1.2-.5l-1.4.9-1.7-1.7.9-1.4a4.8 4.8 0 0 1-.5-1.2l-1.6-.4V6.8l1.6-.4c.1-.4.3-.8.5-1.2l-.9-1.4L3.8 2.1l1.4.9c.4-.2.8-.4 1.2-.5l.4-1.6z"/><circle cx="8" cy="8" r="2.1"/></svg>
+        </button>
+        <div class="win-controls">
+          <button class="win-btn pin-top-btn" data-cmd="always_on_top" title="Always-on-Top Compact (Ctrl+Alt+T)" aria-label="Pin Window">
+            <svg viewBox="0 0 16 16" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M5.5 2.5h5l-.8 4 1.8 2v1.2H4.5V8.5l1.8-2-.8-4zM8 9.7v4"/></svg>
+          </button>
+          <button class="win-btn" data-win="minimize" title="Minimize" aria-label="Minimize">&#x2014;</button>
+          <button class="win-btn" data-win="maximize" title="Maximize" aria-label="Maximize">&#x25A1;</button>
+          <button class="win-btn close" data-win="close" title="Close" aria-label="Close">&#x2715;</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Body (Sidebar + Page Area) -->
+    <div class="workspace-body">
+      <!-- Left Sidebar (232px default, resizable 120-440px, narrow <96px, collapsible Ctrl+S) -->
+      <aside id="sidebar" class="sidebar" aria-label="Tab Sidebar">
+        <div class="sidebar-head drag-region">
+          <div class="sidebar-head-left no-drag">
+            <button id="side-fold-btn" class="icon-btn" title="Fold Sidebar (Ctrl+S)" aria-label="Fold Sidebar">
+              <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="2" y="2.5" width="12" height="11" rx="2"/><line x1="6" y1="2.5" x2="6" y2="13.5"/></svg>
+            </button>
+            <div class="helm-group">
+              <button class="icon-btn" data-cmd="back" title="Back (Alt+Left)" aria-label="Back">
+                <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3.5L5.5 8 10 12.5"/></svg>
+              </button>
+              <button class="icon-btn" data-cmd="forward" title="Forward (Alt+Right)" aria-label="Forward">
+                <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5L10.5 8 6 12.5"/></svg>
+              </button>
+              <button class="icon-btn" data-cmd="reload" title="Refresh / Reload (Ctrl+R)" aria-label="Refresh">
+                <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M13.2 8a5.2 5.2 0 1 1-1.4-3.55"/><path d="M13.2 2.2v3h-3"/></svg>
+              </button>
+            </div>
+          </div>
+          <button id="side-workspace-btn" class="workspace-chip no-drag" title="Workspaces"></button>
+        </div>
+
+        <!-- Quiet Address Trigger Pill -->
+        <div class="sidebar-address-wrap">
+          <button id="side-address-pill" class="address-pill" title="Enter URL or Search (Ctrl+L)">
+            <span id="side-sec-dot" class="sec-dot safe"></span>
+            <span id="side-address-text" class="address-pill-text">Search or enter address</span>
+            <span id="side-shield-badge" class="shield-mini" title="Blocked trackers"></span>
+          </button>
+        </div>
+
+        <!-- Pinned Tabs Squares (30x30) -->
+        <div id="side-pins" class="pinned-grid" aria-label="Pinned Tabs"></div>
+
+        <!-- Virtualized Scrollable Tab List -->
+        <div id="side-tabs-scroll" class="tabs-scroll" role="list">
+          <div id="side-tabs-spacer" class="tabs-spacer">
+            <div id="side-tabs-window" class="tabs-window"></div>
+          </div>
+        </div>
+
+        <button id="side-new-tab" class="new-tab-row" title="New Tab (Ctrl+T)">
+          <span class="plus-glyph">+</span>
+          <span class="new-tab-label">New tab</span>
+        </button>
+
+        <!-- Sidebar Footer -->
+        <div class="sidebar-foot">
+          <div id="workspace-dots" class="workspace-dots" title="Switch Workspace"></div>
+          <div class="foot-actions">
+            <button class="icon-btn" data-open-panel="site_card" title="Site Card & Element Hider">
+              <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 2l5 2v4c0 3.2-2.1 5.3-5 6-2.9-.7-5-2.8-5-6V4l5-2z"/></svg>
+            </button>
+            <button class="icon-btn" data-open-panel="bookmarks" title="Bookmarks">
+              <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 2.5h8v11l-4-2.8L4 13.5v-11z" stroke-linejoin="round"/></svg>
+            </button>
+            <button class="icon-btn" data-open-panel="history" title="History (Ctrl+H)">
+              <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><circle cx="8" cy="8" r="5.5"/><path d="M8 4.8v3.5l2.2 1.3"/></svg>
+            </button>
+            <button class="icon-btn" data-open-panel="downloads" title="Downloads (Ctrl+J)">
+              <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M8 2.5v7.5M5 7.5L8 10.5l3-3M3 13h10"/></svg>
+            </button>
+            <button class="icon-btn" data-open-panel="settings" title="Settings (Ctrl+,)" aria-label="Settings">
+              <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round"><path d="M6.8 1.6h2.4l.4 1.6a4.8 4.8 0 0 1 1.2.5l1.4-.9 1.7 1.7-.9 1.4c.2.4.4.8.5 1.2l1.6.4v2.4l-1.6.4a4.8 4.8 0 0 1-.5 1.2l.9 1.4-1.7 1.7-1.4-.9a4.8 4.8 0 0 1-1.2.5l-.4 1.6H6.8l-.4-1.6a4.8 4.8 0 0 1-1.2-.5l-1.4.9-1.7-1.7.9-1.4a4.8 4.8 0 0 1-.5-1.2l-1.6-.4V6.8l1.6-.4c.1-.4.3-.8.5-1.2l-.9-1.4L3.8 2.1l1.4.9c.4-.2.8-.4 1.2-.5l.4-1.6z"/><circle cx="8" cy="8" r="2.1"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Resize Edge Grip (4px x 28px -> 40px) -->
+        <div id="sidebar-resize" class="edge-resize" title="Drag to resize sidebar">
+          <div class="edge-grip"></div>
+        </div>
+      </aside>
+
+      <!-- Main Stage Area -->
+      <main id="stage" class="stage">
+        <!-- Floating Window Controls for Side Layout -->
+        <div id="side-stage-bar" class="stage-bar drag-region">
+          <div class="stage-bar-left no-drag">
+            <button id="stage-unfold-btn" class="icon-btn hidden" title="Show Sidebar (Ctrl+S)">
+              <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="2" y="2.5" width="12" height="11" rx="2"/><line x1="6" y1="2.5" x2="6" y2="13.5"/></svg>
+            </button>
+            <div class="helm-group stage-nav">
+              <button class="icon-btn" data-cmd="back" title="Back (Alt+Left)" aria-label="Back">
+                <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3.5L5.5 8 10 12.5"/></svg>
+              </button>
+              <button class="icon-btn" data-cmd="forward" title="Forward (Alt+Right)" aria-label="Forward">
+                <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5L10.5 8 6 12.5"/></svg>
+              </button>
+              <button class="icon-btn" data-cmd="reload" title="Refresh / Reload (Ctrl+R)" aria-label="Refresh">
+                <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M13.2 8a5.2 5.2 0 1 1-1.4-3.55"/><path d="M13.2 2.2v3h-3"/></svg>
+              </button>
+            </div>
+            <div id="inline-address-bar" class="inline-address hidden">
+              <button class="icon-btn small" data-open-panel="site_card" title="Site Info">
+                <span id="inline-sec-dot" class="sec-dot safe"></span>
+              </button>
+              <input id="inline-url-input" type="text" spellcheck="false" autocomplete="off" placeholder="Search or enter address" />
+              <span id="inline-shield-pill" class="inline-shield"></span>
+            </div>
+          </div>
+          <div class="stage-bar-right no-drag">
+            <div id="split-mini-controls" class="split-mini hidden">
+              <button class="chip-btn" data-cmd="swap_split" title="Swap Split Panes">Swap</button>
+              <button class="chip-btn" data-cmd="toggle_split_orient" title="Toggle Horizontal / Vertical">Axis</button>
+              <button class="chip-btn" data-cmd="separate_split" title="Exit Split View">Separate</button>
+            </div>
+            <button class="icon-btn" data-cmd="bookmark_page" title="Bookmark This Page (Ctrl+Shift+B)" aria-label="Bookmark">
+              <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 2.5h8v11l-4-2.8L4 13.5v-11z" stroke-linejoin="round"/></svg>
+            </button>
+            <button class="icon-btn" data-cmd="toggle_reader" title="Reading Mode (Ctrl+Shift+R)">
+              <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M3 4h10M3 8h10M3 12h6"/></svg>
+            </button>
+            <button class="icon-btn" data-cmd="toggle_veil" title="Hide Element (Ctrl+Shift+H)">
+              <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M2 8s2.4-4 6-4 6 4 6 4-2.4 4-6 4-6-4-6-4z"/><circle cx="8" cy="8" r="1.6"/></svg>
+            </button>
+            <button class="icon-btn" data-open-panel="settings" title="Settings (Ctrl+,)" aria-label="Settings">
+              <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round"><path d="M6.8 1.6h2.4l.4 1.6a4.8 4.8 0 0 1 1.2.5l1.4-.9 1.7 1.7-.9 1.4c.2.4.4.8.5 1.2l1.6.4v2.4l-1.6.4a4.8 4.8 0 0 1-.5 1.2l.9 1.4-1.7 1.7-1.4-.9a4.8 4.8 0 0 1-1.2.5l-.4 1.6H6.8l-.4-1.6a4.8 4.8 0 0 1-1.2-.5l-1.4.9-1.7-1.7.9-1.4a4.8 4.8 0 0 1-.5-1.2l-1.6-.4V6.8l1.6-.4c.1-.4.3-.8.5-1.2l-.9-1.4L3.8 2.1l1.4.9c.4-.2.8-.4 1.2-.5l.4-1.6z"/><circle cx="8" cy="8" r="2.1"/></svg>
+            </button>
+            <div class="win-controls">
+              <button class="win-btn pin-top-btn" data-cmd="always_on_top" title="Always-on-Top Compact (Ctrl+Alt+T)" aria-label="Pin Window">
+                <svg viewBox="0 0 16 16" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M5.5 2.5h5l-.8 4 1.8 2v1.2H4.5V8.5l1.8-2-.8-4zM8 9.7v4"/></svg>
+              </button>
+              <button class="win-btn" data-win="minimize" title="Minimize" aria-label="Minimize">&#x2014;</button>
+              <button class="win-btn" data-win="maximize" title="Maximize" aria-label="Maximize">&#x25A1;</button>
+              <button class="win-btn close" data-win="close" title="Close" aria-label="Close">&#x2715;</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Page Card Ground -->
+        <div id="page-card" class="page-card">
+          <div id="loading-line" class="loading-line hidden"></div>
+
+          <!-- Zero-process New Tab View -->
+          <section id="newtab-view" class="newtab-view hidden" aria-label="New Tab">
+            <div class="newtab-center">
+              <div class="proton-mark" aria-hidden="true">
+                <img src="https://proton.ui/assets/proton-logo.png" alt="Proton" width="38" height="38" style="border-radius:10px;display:block;object-fit:cover;" />
+              </div>
+              <p id="newtab-badge" class="newtab-badge"></p>
+              <form id="newtab-form" class="one-field-form">
+                <input id="newtab-input" class="one-field-input" type="text" placeholder="Search or enter address" spellcheck="false" autocomplete="off" />
+              </form>
+              <div id="newtab-tiles" class="newtab-tiles"></div>
+            </div>
+          </section>
+
+          <!-- Backdrop placeholder when WebView2 is temporarily hidden behind overlay -->
+          <section id="page-backdrop" class="page-backdrop hidden">
+            <div class="backdrop-meta">
+              <span id="backdrop-title" class="backdrop-title"></span>
+              <span id="backdrop-url" class="backdrop-url"></span>
+            </div>
+          </section>
+
+          <!-- Split View Divider Grip -->
+          <div id="split-divider" class="split-divider hidden" title="Drag to resize split panes">
+            <div class="edge-grip"></div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Floating Address / Command Palette Overlay (560px) -->
+  <div id="palette-overlay" class="overlay hidden" role="dialog" aria-modal="true" aria-label="Command Palette">
+    <div id="palette-card" class="palette-card">
+      <form id="palette-form" class="palette-form">
+        <span id="palette-mode-tag" class="palette-tag">Go</span>
+        <input id="palette-input" class="palette-input" type="text" placeholder="Enter URL, search, tab, bookmark, or command..." spellcheck="false" autocomplete="off" />
+      </form>
+      <div id="palette-results" class="palette-results"></div>
+    </div>
+  </div>
+
+  <!-- Site Card & Element Hider Popover -->
+  <div id="sitecard-overlay" class="overlay hidden" role="dialog" aria-modal="true" aria-label="Site Card">
+    <div class="modal-card site-card">
+      <div class="modal-head">
+        <div>
+          <div id="sitecard-host" class="modal-title">Site</div>
+          <div id="sitecard-security" class="modal-subtitle"></div>
+        </div>
+        <button class="icon-btn" data-close-overlay title="Close (Esc)">&#x2715;</button>
+      </div>
+      <div class="sitecard-actions">
+        <button id="sc-toggle-shield" class="row-btn">
+          <span>Proton Shield (Ad-Blocker)</span>
+          <span id="sc-shield-state" class="pill-state">On</span>
+        </button>
+        <button id="sc-toggle-awake" class="row-btn">
+          <span>Keep This Tab Awake</span>
+          <span id="sc-awake-state" class="pill-state">Off</span>
+        </button>
+        <button id="sc-reader" class="row-btn"><span>Reading Mode</span><span class="kbd">Ctrl+Shift+R</span></button>
+        <button id="sc-hide-el" class="row-btn"><span>Hide Something on Page</span><span class="kbd">Ctrl+Shift+H</span></button>
+        <button id="sc-clean-copy" class="row-btn"><span>Copy Clean Link</span><span class="kbd">Ctrl+Shift+C</span></button>
+        <button id="sc-bookmark" class="row-btn"><span>Bookmark This Page</span><span class="kbd">Ctrl+Shift+B</span></button>
+      </div>
+      <div class="sitecard-veils">
+        <div class="section-row">
+          <span class="section-label">Hidden Elements on This Site</span>
+          <button id="sc-restore-all" class="link-btn">Restore All</button>
+        </div>
+        <div id="sc-veil-list" class="veil-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Link Peek Frame Header Overlay -->
+  <div id="peek-overlay" class="peek-overlay hidden">
+    <div class="peek-bar">
+      <span id="peek-title" class="peek-title">Preview</span>
+      <span id="peek-url" class="peek-url"></span>
+      <div class="peek-actions">
+        <button id="peek-promote" class="chip-btn primary">Open in Tab</button>
+        <button id="peek-close" class="chip-btn">Close (Esc)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Searchable Utility Panel (Bookmarks / History / Downloads / Settings / Workspaces) -->
+  <div id="panel-overlay" class="overlay hidden" role="dialog" aria-modal="true">
+    <div class="panel-card">
+      <div class="panel-head">
+        <div class="panel-tabs">
+          <button class="panel-tab" data-panel="bookmarks">Bookmarks</button>
+          <button class="panel-tab" data-panel="history">History</button>
+          <button class="panel-tab" data-panel="downloads">Downloads</button>
+          <button class="panel-tab" data-panel="settings">Settings</button>
+        </div>
+        <button class="icon-btn" data-close-overlay title="Close (Esc)">&#x2715;</button>
+      </div>
+      <div id="panel-content" class="panel-content"></div>
+    </div>
+  </div>
+
+  <!-- Subtle Toast -->
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="https://proton.ui/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+# Rust build artifacts
+/target/
+/dist/
+**/*.rs.bk
+
+# Machine-specific Cargo config (local GNU/LLVM linker path)
+/.cargo/config.toml
+
+# Local portable profile & runtime data
+/data/
+*.exe
+*.dll
+*.pdb
+*.log
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
